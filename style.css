@@ -1,0 +1,32 @@
+*{box-sizing:border-box}
+:root{--mint:#60edd1;--line:#253748;color-scheme:dark}
+body{margin:auto;width:min(1100px,89%);background:radial-gradient(ellipse at 85% 16%,#11304a,transparent 38%),#080f19;color:#eff6ff;font:16px/1.6 system-ui,sans-serif}
+header,footer,nav,#home,.orbit{display:flex;align-items:center;justify-content:space-between}
+header,footer{padding:24px 0}
+nav{gap:clamp(12px,3vw,36px);font-size:14px}
+.logo{font:bold 26px monospace}
+a{color:inherit;text-decoration:none}
+span,small,code,b,a:hover{color:var(--mint)}
+small,code{font:14px/1.6 monospace;letter-spacing:.05em}
+section{border-top:1px solid var(--line);padding:60px 0}
+#home{padding:100px 0;gap:40px}
+h1{font-size:clamp(46px,7vw,90px);line-height:1.1;letter-spacing:-.065em;margin:20px 0 10px}
+h2{font-size:clamp(22px,3vw,32px);line-height:1.25;letter-spacing:-.03em}
+#home h2{margin:0;color:#a5caff}
+p{color:#b4c5d7;max-width:51ch}
+.button{display:inline-block;background:var(--mint);color:#061828;border-radius:7px;font-weight:700;padding:12px 18px;margin:16px 18px 8px 0}
+.button:hover{background:white;color:#081624}
+.orbit{position:relative;flex:none;width:min(30vw,318px);aspect-ratio:1;border:1px dashed #60edd198;border-radius:50%;justify-content:center;box-shadow:0 0 0 20px #609eff0a}
+strong,.orbit img{position:absolute;width:90%;height:90%;border-radius:50%;object-fit:cover}
+strong{display:grid;place-items:center;background:linear-gradient(135deg,#245788,#102239);font-size:76px;letter-spacing:-.08em}
+.orbit code{position:absolute;bottom:2%;background:#0b1929;border:1px solid #355065;padding:8px 16px;border-radius:6px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+article{border:1px solid var(--line);background:#101c2c;border-radius:14px;padding:24px}
+b{font:32px monospace}
+h3{margin:10px 0}
+details{padding:22px 0;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:20px}
+summary::marker{color:var(--mint)}
+footer{border-top:1px solid var(--line);font-size:14px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}#home{flex-direction:column-reverse;align-items:start;padding:44px 0;gap:30px}.orbit{width:155px;align-self:center}.orbit code{font-size:10px;white-space:nowrap}strong{font-size:48px}nav{font-size:12px}section{padding:38px 0}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.orbit{animation:enter .8s ease-out}@keyframes enter{from{opacity:0;transform:translateY(14px)}}}
