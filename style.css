@@ -1111,3 +1111,112 @@ summary:focus-visible {
         scroll-behavior: auto !important;
     }
 }
+
+
+/* ========================================
+   CONTACT POPUP
+======================================== */
+
+button {
+    font-family: inherit;
+    font-size: inherit;
+    cursor: pointer;
+}
+
+.contact-modal {
+    position: fixed;
+    width: min(460px, 90vw);
+    max-height: 90vh;
+    overflow-y: auto;
+    margin: auto;
+    padding: 32px;
+    background: #111c2c;
+    color: #eff6ff;
+    border: 1px solid #60edd1;
+    border-radius: 20px;
+    box-shadow: 0 20px 80px rgba(0, 0, 0, 0.5);
+}
+
+.contact-modal::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(6px);
+}
+
+.contact-modal h2 {
+    font-size: 30px;
+    margin: 0 0 15px;
+    padding-right: 25px;
+}
+
+.contact-modal p {
+    color: #b4c5d7;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.close-modal {
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    background: transparent;
+    border: none;
+    color: #b4c5d7;
+    font-size: 30px;
+}
+
+.close-modal:hover {
+    color: #60edd1;
+}
+
+.contact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #080f19;
+    border: 1px solid #253748;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    transition: border-color 0.2s ease;
+}
+
+.contact-item:hover {
+    border-color: #60edd1;
+}
+
+.contact-item small {
+    color: #60edd1;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.contact-item a {
+    color: #eff6ff;
+    font-size: 16px;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+
+.contact-item a:hover {
+    color: #60edd1;
+}
+
+.modal-button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+@media (max-width: 480px) {
+    .contact-modal {
+        padding: 24px;
+    }
+
+    .contact-modal h2 {
+        font-size: 25px;
+    }
+
+    .contact-item a {
+        font-size: 14px;
+    }
+}
+

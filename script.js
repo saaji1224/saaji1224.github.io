@@ -49,3 +49,42 @@ if ('IntersectionObserver' in window) {
   });
   jobs.forEach(job => observer.observe(job));
 }
+
+
+// ========================================
+// CONTACT POPUP
+// ========================================
+
+function openContact() {
+    const modal = document.getElementById("contactModal");
+
+    if (modal && !modal.open) {
+        modal.showModal();
+    }
+}
+
+function closeContact() {
+    const modal = document.getElementById("contactModal");
+
+    if (modal && modal.open) {
+        modal.close();
+    }
+}
+
+// Close popup when clicking outside
+
+document.getElementById("contactModal")
+    ?.addEventListener("click", function (event) {
+        if (event.target === this) {
+            const rect = this.getBoundingClientRect();
+
+            if (
+                event.clientX < rect.left ||
+                event.clientX > rect.right ||
+                event.clientY < rect.top ||
+                event.clientY > rect.bottom
+            ) {
+                closeContact();
+            }
+        }
+    });
