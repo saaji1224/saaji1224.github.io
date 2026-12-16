@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="360"
+     height="150"
+     viewBox="0 0 360 150">
+
+    <rect width="360" height="150" fill="#ffffff"/>
+
+    <!-- MSys Symbol -->
+    <rect x="15" y="12" width="75" height="90"
+          fill="#2989b9"/>
+
+    <path d="M15 12 L90 102 L64 57 L90 12
+             L55 47 Z"
+          fill="#ffffff"/>
+
+    <!-- Company Name -->
+    <text x="102" y="58"
+          font-family="Arial, sans-serif"
+          font-size="39"
+          font-weight="600"
+          fill="#2989b9">MSys</text>
+
+    <text x="102" y="97"
+          font-family="Arial, sans-serif"
+          font-size="35"
+          fill="#454545">Technologies</text>
+
+    <!-- Divider -->
+    <line x1="15" y1="112" x2="345" y2="112"
+          stroke="#2989b9"
+          stroke-width="1.5"/>
+
+    <!-- Tagline -->
+    <text x="15" y="138"
+          font-family="Arial, sans-serif"
+          font-size="21"
+          letter-spacing="4.5"
+          fill="#777777">Expanding Horizons</text>
+
+</svg>
