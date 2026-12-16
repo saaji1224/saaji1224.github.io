@@ -1,7 +1,7 @@
 
-/* =========================================
+/* ========================================
    01. GLOBAL STYLES
-========================================= */
+======================================== */
 
 * {
     box-sizing: border-box;
@@ -11,10 +11,11 @@
     --mint: #60edd1;
     --line: #253748;
     --background: #080f19;
-    --card: #101c2c;
+    --card: #111c2c;
     --text: #eff6ff;
     --muted: #b4c5d7;
     --blue: #a5caff;
+
     color-scheme: dark;
 }
 
@@ -23,7 +24,7 @@ html {
 }
 
 body {
-    margin: auto;
+    margin: 0 auto;
     width: min(1200px, 90%);
     background:
         radial-gradient(
@@ -32,12 +33,17 @@ body {
             transparent 38%
         ),
         var(--background);
+
     color: var(--text);
     font: 16px/1.6 system-ui, sans-serif;
 }
 
 img {
     max-width: 100%;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 a {
@@ -50,15 +56,9 @@ a:hover {
     color: var(--mint);
 }
 
-span,
-small,
-code,
-b {
-    color: var(--mint);
-}
-
 small,
 code {
+    color: var(--mint);
     font: 13px/1.6 monospace;
     letter-spacing: 0.05em;
 }
@@ -73,6 +73,11 @@ h1 {
     line-height: 1.1;
     letter-spacing: -0.065em;
     margin: 20px 0 10px;
+}
+
+h1 span,
+.logo span {
+    color: var(--mint);
 }
 
 h2 {
@@ -90,25 +95,26 @@ h3 {
 p {
     color: var(--muted);
     line-height: 1.8;
-    max-width: 75ch;
-}
-
-b {
-    font: 32px monospace;
+    max-width: 85ch;
 }
 
 article {
     border: 1px solid var(--line);
     background: var(--card);
-    border-radius: 14px;
+    border-radius: 16px;
     padding: 24px;
     min-width: 0;
 }
 
+.section-description {
+    max-width: 85ch;
+    margin-bottom: 30px;
+}
 
-/* =========================================
-   02. NAVIGATION BAR
-========================================= */
+
+/* ========================================
+   02. NAVIGATION
+======================================== */
 
 header,
 footer,
@@ -156,9 +162,9 @@ nav a:hover::after {
 }
 
 
-/* =========================================
+/* ========================================
    03. HERO SECTION
-========================================= */
+======================================== */
 
 #home {
     display: flex;
@@ -168,7 +174,7 @@ nav a:hover::after {
     gap: 45px;
 }
 
-#home > div:first-child {
+.hero-content {
     flex: 1;
     min-width: 0;
 }
@@ -187,61 +193,65 @@ nav a:hover::after {
 }
 
 .hero-tags {
-    margin: 20px 0 15px;
+    margin: 20px 0;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    margin-top: 28px;
 }
 
 
-/* =========================================
+/* ========================================
    04. BUTTONS
-========================================= */
+======================================== */
 
-.button {
+.button,
+.outline-button {
     display: inline-block;
-    background: var(--mint);
-    color: #061828;
-    border-radius: 8px;
-    font-weight: 700;
     padding: 13px 20px;
-    margin: 16px 18px 8px 0;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
     transition:
         background 0.25s ease,
-        transform 0.25s ease;
+        transform 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.button {
+    background: var(--mint);
+    color: #061828;
+    border: 1px solid var(--mint);
 }
 
 .button:hover {
     background: #ffffff;
     color: #081624;
+    border-color: #ffffff;
     transform: translateY(-2px);
 }
 
 .outline-button {
-    display: inline-block;
+    background: transparent;
     border: 1px solid var(--line);
-    padding: 12px 20px;
-    border-radius: 8px;
-    font-weight: 600;
-    transition:
-        border-color 0.25s ease,
-        background 0.25s ease;
+    color: var(--text);
 }
 
 .outline-button:hover {
     border-color: var(--mint);
     background: #17343f;
-}
-
-#resume {
-    font-weight: 500;
-}
-
-[hidden] {
-    display: none !important;
+    color: var(--mint);
+    transform: translateY(-2px);
 }
 
 
-/* =========================================
-   05. PROFILE PHOTO / ORBIT
-========================================= */
+/* ========================================
+   05. PROFILE PHOTO
+======================================== */
 
 .orbit {
     display: flex;
@@ -273,6 +283,7 @@ nav a:hover::after {
         #245788,
         #102239
     );
+
     font-size: 76px;
     letter-spacing: -0.08em;
 }
@@ -288,9 +299,9 @@ nav a:hover::after {
 }
 
 
-/* =========================================
+/* ========================================
    06. TECHNOLOGY TAGS
-========================================= */
+======================================== */
 
 .tags {
     display: flex;
@@ -309,13 +320,9 @@ nav a:hover::after {
 }
 
 
-/* =========================================
+/* ========================================
    07. ABOUT ME
-========================================= */
-
-#about h2 {
-    max-width: 800px;
-}
+======================================== */
 
 .about-description {
     max-width: 90ch;
@@ -325,9 +332,9 @@ nav a:hover::after {
 }
 
 
-/* =========================================
+/* ========================================
    08. PROFESSIONAL ACHIEVEMENTS
-========================================= */
+======================================== */
 
 .stats-grid {
     display: grid;
@@ -342,6 +349,7 @@ nav a:hover::after {
     border-radius: 16px;
     padding: 28px 15px;
     text-align: center;
+
     transition:
         transform 0.25s ease,
         border-color 0.25s ease;
@@ -367,17 +375,13 @@ nav a:hover::after {
 }
 
 
-/* =========================================
+/* ========================================
    09. TECHNICAL EXPERTISE
-========================================= */
+   TWO-COLUMN GRID
+======================================== */
 
 #skills {
     width: 100%;
-}
-
-#skills > p {
-    max-width: 85ch;
-    margin-bottom: 30px;
 }
 
 #skills .skills-grid {
@@ -385,7 +389,7 @@ nav a:hover::after {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
     width: 100%;
-    margin-top: 30px;
+    margin-top: 28px;
 }
 
 #skills .skill-card {
@@ -393,42 +397,72 @@ nav a:hover::after {
     flex-direction: column;
     align-items: flex-start;
     justify-content: flex-start;
+
     width: 100%;
     min-width: 0;
-    min-height: 190px;
+    min-height: 180px;
+
     margin: 0;
-    padding: 24px;
-    background: #111c2c;
+    padding: 22px;
+
+    background: var(--card);
     border: 1px solid var(--line);
     border-radius: 16px;
+
     transition:
         transform 0.25s ease,
         border-color 0.25s ease,
         box-shadow 0.25s ease;
 }
 
-/* FIX: Technology logo dimensions */
+
+/* TECHNOLOGY LOGO SIZE FIX */
 
 #skills .skill-card img {
     display: block;
+
     width: 56px !important;
     height: 56px !important;
+
     max-width: 56px !important;
     max-height: 56px !important;
+
+    flex-shrink: 0;
     object-fit: contain;
+
     background: #ffffff;
-    padding: 8px;
+    padding: 7px;
     border-radius: 12px;
+
     margin: 0 0 16px;
 }
 
+
+/* SECURITY AND TERMINAL ICONS */
+
+#skills .security-icon {
+    display: block;
+    width: 56px;
+    height: 56px;
+    padding: 5px;
+    margin: 0 0 16px;
+    color: var(--mint);
+    flex-shrink: 0;
+}
+
+
+/* CARD HEADINGS */
+
 #skills .skill-card h3 {
+    color: var(--text);
     font-size: 21px;
     font-weight: 600;
     line-height: 1.4;
-    color: var(--text);
     margin: 0 0 8px;
 }
+
+
+/* CARD DESCRIPTION */
 
 #skills .skill-card p {
     color: var(--muted);
@@ -439,16 +473,26 @@ nav a:hover::after {
     margin: 0;
 }
 
+
+/* LAST CARD FULL WIDTH */
+
+#skills .skill-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+}
+
+
+/* HOVER EFFECT */
+
 #skills .skill-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
     border-color: var(--mint);
     box-shadow: 0 8px 25px #00000033;
 }
 
 
-/* =========================================
+/* ========================================
    10. PROFESSIONAL EXPERIENCE
-========================================= */
+======================================== */
 
 .timeline {
     border-left: 1px solid #44706c;
@@ -460,6 +504,7 @@ nav a:hover::after {
     position: relative;
     margin-bottom: 26px;
     padding: clamp(20px, 3vw, 32px);
+
     transition:
         border-color 0.25s ease,
         box-shadow 0.25s ease;
@@ -474,11 +519,14 @@ nav a:hover::after {
     content: "";
     position: absolute;
     top: 34px;
+
     left: calc(
         -1 * clamp(20px, 4vw, 48px) - 9px
     );
+
     width: 12px;
     height: 12px;
+
     background: var(--background);
     border: 2px solid var(--mint);
     border-radius: 50%;
@@ -521,40 +569,41 @@ nav a:hover::after {
 }
 
 
-/* =========================================
+/* ========================================
    11. COMPANY LOGOS
-========================================= */
+======================================== */
 
 .company {
     display: flex;
     align-items: center;
     gap: 14px;
+
     color: var(--blue);
     font-weight: 600;
     font-size: 17px;
+
     margin: 14px 0 20px;
 }
 
 .company-logo {
     display: block;
+
     width: 52px;
     height: 52px;
     max-width: 52px;
+
     flex-shrink: 0;
     object-fit: contain;
+
     background: #ffffff;
     border-radius: 10px;
     padding: 6px;
 }
 
 
-/* =========================================
+/* ========================================
    12. ENGINEERING PROJECTS
-========================================= */
-
-#projects > p {
-    max-width: 85ch;
-}
+======================================== */
 
 #projects .project-grid {
     display: grid;
@@ -567,11 +616,14 @@ nav a:hover::after {
     display: flex;
     flex-direction: column;
     min-width: 0;
+
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 16px;
+
     padding: 28px;
     margin: 0;
+
     transition:
         transform 0.25s ease,
         border-color 0.25s ease,
@@ -579,7 +631,7 @@ nav a:hover::after {
 }
 
 #projects .project-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
     border-color: var(--mint);
     box-shadow: 0 8px 25px #00000033;
 }
@@ -631,9 +683,9 @@ nav a:hover::after {
 }
 
 
-/* =========================================
+/* ========================================
    13. CERTIFICATIONS
-========================================= */
+======================================== */
 
 #certifications .cert-grid {
     display: grid;
@@ -643,12 +695,18 @@ nav a:hover::after {
 }
 
 #certifications .cert-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
     background: var(--card);
     border: 1px solid var(--line);
     border-radius: 16px;
+
     padding: 28px 20px;
     text-align: center;
     margin: 0;
+
     transition:
         transform 0.25s ease,
         border-color 0.25s ease;
@@ -656,12 +714,16 @@ nav a:hover::after {
 
 #certifications .cert-card img {
     display: block;
+
     width: 70px !important;
     height: 70px !important;
+
     max-width: 70px !important;
     max-height: 70px !important;
+
     object-fit: contain;
     background: #ffffff;
+
     padding: 10px;
     border-radius: 14px;
     margin: 0 auto 20px;
@@ -675,22 +737,23 @@ nav a:hover::after {
 
 #certifications .cert-card p {
     font-size: 14px;
-    margin: 8px auto;
+    margin: 8px auto 16px;
 }
 
 #certifications .cert-card small {
     font-size: 12px;
+    margin-top: auto;
 }
 
 #certifications .cert-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
     border-color: var(--mint);
 }
 
 
-/* =========================================
+/* ========================================
    14. CONTACT SECTION
-========================================= */
+======================================== */
 
 #contact {
     text-align: center;
@@ -717,14 +780,10 @@ nav a:hover::after {
     margin-top: 30px;
 }
 
-.contact-links .button {
-    margin: 0;
-}
 
-
-/* =========================================
+/* ========================================
    15. FOOTER
-========================================= */
+======================================== */
 
 footer {
     border-top: 1px solid var(--line);
@@ -747,9 +806,9 @@ footer a:hover {
 }
 
 
-/* =========================================
+/* ========================================
    16. LEGACY COMPONENTS
-========================================= */
+======================================== */
 
 .grid {
     display: grid;
@@ -773,9 +832,9 @@ summary::marker {
 }
 
 
-/* =========================================
+/* ========================================
    17. ACCESSIBILITY
-========================================= */
+======================================== */
 
 a:focus-visible,
 summary:focus-visible {
@@ -790,9 +849,9 @@ summary:focus-visible {
 }
 
 
-/* =========================================
+/* ========================================
    18. TABLET RESPONSIVENESS
-========================================= */
+======================================== */
 
 @media (max-width: 1000px) {
 
@@ -824,9 +883,9 @@ summary:focus-visible {
 }
 
 
-/* =========================================
+/* ========================================
    19. MOBILE RESPONSIVENESS
-========================================= */
+======================================== */
 
 @media (max-width: 760px) {
 
@@ -870,6 +929,10 @@ summary:focus-visible {
     .hero-description {
         font-size: 16px;
         line-height: 1.8;
+    }
+
+    .hero-actions {
+        gap: 12px;
     }
 
     .orbit {
@@ -923,6 +986,11 @@ summary:focus-visible {
         max-height: 48px !important;
     }
 
+    #skills .security-icon {
+        width: 48px;
+        height: 48px;
+    }
+
     #skills .skill-card h3 {
         font-size: 19px;
     }
@@ -973,9 +1041,9 @@ summary:focus-visible {
 }
 
 
-/* =========================================
+/* ========================================
    20. SMALL MOBILE DEVICES
-========================================= */
+======================================== */
 
 @media (max-width: 380px) {
 
@@ -983,12 +1051,14 @@ summary:focus-visible {
         grid-template-columns: 1fr;
     }
 
-    .contact-links {
+    .contact-links,
+    .hero-actions {
         flex-direction: column;
         align-items: stretch;
     }
 
-    .contact-links a {
+    .contact-links a,
+    .hero-actions a {
         text-align: center;
     }
 
@@ -999,9 +1069,9 @@ summary:focus-visible {
 }
 
 
-/* =========================================
+/* ========================================
    21. ANIMATIONS
-========================================= */
+======================================== */
 
 @media (prefers-reduced-motion: no-preference) {
 
