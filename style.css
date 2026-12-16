@@ -1259,3 +1259,27 @@ button {
         font-size: 24px;
     }
 }
+
+/* ========================================
+   MSYS TECHNOLOGIES LOGO
+======================================== */
+
+#work .company .msys-logo {
+    width: 180px;
+    height: 85px;
+    max-width: 180px;
+    object-fit: cover;
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 0;
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 760px) {
+    #work .company .msys-logo {
+        width: 140px;
+        height: 65px;
+        max-width: 140px;
+    }
+}
