@@ -1232,3 +1232,30 @@ button {
     padding: 0 !important;
     border-radius: 0 !important;
 }
+
+/* ========================================
+   HONEYSYS COMPANY LOGO
+======================================== */
+
+.honeysys-logo {
+    font-family: Arial, sans-serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: #a4d32b;
+    text-decoration: none;
+    letter-spacing: -1px;
+    white-space: nowrap;
+}
+
+.honeysys-logo:hover {
+    color: #a4d32b;
+    opacity: 0.85;
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 760px) {
+    .honeysys-logo {
+        font-size: 24px;
+    }
+}
