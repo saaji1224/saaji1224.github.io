@@ -20,9 +20,33 @@
     <meta name="theme-color" content="#080f19">
 
     <link rel="canonical" href="https://saaji1224.github.io/">
-    <link rel="stylesheet" href="style.css?v=11">
+    <link rel="stylesheet" href="style.css?v=14">
 
     <script src="script.js" defer></script>
+
+    <!-- MSYS LOGO STYLING -->
+
+    <style>
+        #work .company .msys-inline-logo {
+            display: block;
+            width: 180px;
+            height: auto;
+            max-width: 180px;
+            flex-shrink: 0;
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 0;
+        }
+
+        @media (max-width: 760px) {
+            #work .company .msys-inline-logo {
+                width: 140px;
+                max-width: 140px;
+                height: auto;
+            }
+        }
+    </style>
+
 </head>
 
 <body>
@@ -40,8 +64,10 @@
             <a href="#projects">Projects</a>
             <a href="#certifications">Certifications</a>
             <a href="#contact">Contact</a>
+
             <a href="https://github.com/saaji1224"
-               target="_blank" rel="noopener noreferrer">
+               target="_blank"
+               rel="noopener noreferrer">
                 GitHub ↗
             </a>
         </nav>
@@ -573,21 +599,15 @@
                     <h3>Associate L1 / DevOps Engineer</h3>
 
                     <div class="company">
-<!--
-                        <img src="assets/logos/honeysys.png"
-                             alt="Honeysys"
-                             class="company-logo"
-                             onerror="this.hidden=true">
--->
+
                         <a href="https://honeysys.com"
                            class="honeysys-logo"
                            target="_blank"
                            rel="noopener noreferrer">
                             Honeysys
-                           </a>
-                           <span>Honeysys IT Service Pvt. Ltd.</span>
+                        </a>
 
-                       <!-- Honeysys IT Service Pvt. Ltd. -->
+                        <span>Honeysys IT Service Pvt. Ltd.</span>
 
                     </div>
 
@@ -623,7 +643,7 @@
                 </article>
 
 
-                <!-- MSYS -->
+                <!-- MSYS TECHNOLOGIES -->
 
                 <article data-start="2022-01" data-end="2023-04">
 
@@ -633,10 +653,70 @@
 
                     <div class="company">
 
-                        <img src="assets/logos/msys.png"
-                             alt="MSys Technologies"
-                             class="company-logo"
-                             onerror="this.hidden=true">
+                        <!-- INLINE MSYS SVG LOGO -->
+
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             class="msys-inline-logo"
+                             viewBox="0 0 380 160"
+                             width="180"
+                             height="76"
+                             role="img"
+                             aria-label="MSys Technologies">
+
+                            <!-- Background -->
+
+                            <rect width="380"
+                                  height="160"
+                                  rx="8"
+                                  fill="#ffffff"/>
+
+                            <!-- MSys Symbol -->
+
+                            <rect x="15"
+                                  y="15"
+                                  width="80"
+                                  height="90"
+                                  fill="#2989b9"/>
+
+                            <path d="M15 15 L95 105 L70 58 L95 15 L60 48 Z"
+                                  fill="#ffffff"/>
+
+                            <!-- MSys Text -->
+
+                            <text x="108"
+                                  y="58"
+                                  font-family="Arial, sans-serif"
+                                  font-size="39"
+                                  font-weight="600"
+                                  fill="#2989b9">MSys</text>
+
+                            <!-- Technologies Text -->
+
+                            <text x="108"
+                                  y="99"
+                                  font-family="Arial, sans-serif"
+                                  font-size="35"
+                                  fill="#454545">Technologies</text>
+
+                            <!-- Divider -->
+
+                            <line x1="15"
+                                  y1="115"
+                                  x2="365"
+                                  y2="115"
+                                  stroke="#2989b9"
+                                  stroke-width="1.5"/>
+
+                            <!-- Tagline -->
+
+                            <text x="15"
+                                  y="142"
+                                  font-family="Arial, sans-serif"
+                                  font-size="21"
+                                  letter-spacing="5"
+                                  fill="#777777">Expanding Horizons</text>
+
+                        </svg>
 
                         MSys Technologies
 
@@ -945,13 +1025,10 @@
             </p>
 
             <div class="contact-links">
-<!--
-                <a class="button"
-                   href="mailto:YOUR_EMAIL_ADDRESS">
-                    Contact Me ↗
-                </a>
--->
-                <button class="button" onclick="openContact()">
+
+                <button class="button"
+                        type="button"
+                        onclick="openContact()">
                     Contact Me ↗
                 </button>
 
@@ -998,58 +1075,65 @@
 
     </footer>
 
+
+    <!-- CONTACT POPUP -->
+
+    <dialog id="contactModal" class="contact-modal">
+
+        <button class="close-modal"
+                type="button"
+                onclick="closeContact()"
+                aria-label="Close contact popup">
+            &times;
+        </button>
+
+        <h2>Let's Connect</h2>
+
+        <p>
+            Feel free to reach out for professional
+            opportunities and collaborations.
+        </p>
+
+        <div class="contact-item">
+
+            <small>EMAIL ADDRESS</small>
+
+            <a href="mailto:sajithshaik78@gmail.com">
+                sajithshaik78@gmail.com
+            </a>
+
+        </div>
+
+        <div class="contact-item">
+
+            <small>PHONE NUMBER</small>
+
+            <a href="tel:+917013788470">
+                +91 7013788470
+            </a>
+
+        </div>
+
+        <div class="contact-item">
+
+            <small>LINKEDIN</small>
+
+            <a href="https://www.linkedin.com/in/sajith-shaik/"
+               target="_blank"
+               rel="noopener noreferrer">
+                Connect on LinkedIn ↗
+            </a>
+
+        </div>
+
+        <button class="button modal-button"
+                type="button"
+                onclick="closeContact()">
+            Close
+        </button>
+
+    </dialog>
+
 </body>
 
 </html>
-
-
-<!-- CONTACT POPUP -->
-
-<dialog id="contactModal" class="contact-modal">
-
-    <button class="close-modal"
-            onclick="closeContact()"
-            aria-label="Close contact popup">
-        &times;
-    </button>
-
-    <h2>Let's Connect</h2>
-
-    <p>
-        Feel free to reach out for professional
-        opportunities and collaborations.
-    </p>
-
-    <div class="contact-item">
-        <small>EMAIL ADDRESS</small>
-
-        <a href="mailto:YOUR_EMAIL">
-            sajithshaik78@gmail.com
-        </a>
-    </div>
-
-    <div class="contact-item">
-        <small>PHONE NUMBER</small>
-
-        <a href="tel:+91YOUR_PHONE_NUMBER">
-            +91 7013788470
-        </a>
-    </div>
-
-    <div class="contact-item">
-        <small>LINKEDIN</small>
-
-        <a href="https://www.linkedin.com/in/sajith-shaik/"
-           target="_blank"
-           rel="noopener noreferrer">
-            Connect on LinkedIn ↗
-        </a>
-    </div>
-
-    <button class="button modal-button"
-            onclick="closeContact()">
-        Close
-    </button>
-
-</dialog>
-

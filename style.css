@@ -1261,26 +1261,28 @@ button {
 }
 
 /* ========================================
-   MSYS TECHNOLOGIES LOGO
+   MSYS TECHNOLOGIES COMPANY LOGO
 ======================================== */
 
-
-#work .company .msys-logo {
+#work .company .msys-inline-logo {
     display: block;
     width: 180px;
-    height: 75px;
+    height: auto;
     max-width: 180px;
-    object-fit: contain;
+    flex-shrink: 0;
     background: #ffffff;
     border-radius: 8px;
-    padding: 5px;
-    flex-shrink: 0;
+    padding: 0;
 }
 
+/* Mobile Responsiveness */
+
 @media (max-width: 760px) {
-    #work .company .msys-logo {
+
+    #work .company .msys-inline-logo {
         width: 140px;
-        height: 60px;
         max-width: 140px;
+        height: auto;
     }
+
 }
