@@ -1286,3 +1286,36 @@ button {
     }
 
 }
+
+/* ========================================
+   BEACON COMPANY LOGO
+======================================== */
+
+#work .company .beacon-logo {
+    display: block;
+    width: 180px;
+    height: auto;
+    max-width: 180px;
+    object-fit: contain;
+    background: #000000;
+    border-radius: 6px;
+    padding: 0;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+}
+
+/* Hover Effect */
+
+#work .company .beacon-logo:hover {
+    transform: scale(1.05);
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 760px) {
+    #work .company .beacon-logo {
+        width: 140px;
+        max-width: 140px;
+        height: auto;
+    }
+}
